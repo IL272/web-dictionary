@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Dictionary - Your Online Word Reference</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>📚 Web Dictionary</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="hero-title">Discover the Meaning of Words</h2>
+                    <p class="hero-subtitle">Your comprehensive online dictionary with definitions, pronunciations, and examples</p>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Enter a word to search..." autocomplete="off">
+                        <button id="searchBtn" class="btn-primary">Search</button>
+                    </div>
+                    <div id="result" class="result-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="container">
+                <h2 class="section-title">Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Fast Search</h3>
+                        <p>Quickly find definitions for any word with our powerful search engine</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔊</div>
+                        <h3>Pronunciation</h3>
+                        <p>Listen to correct pronunciations and learn phonetic spellings</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📖</div>
+                        <h3>Multiple Definitions</h3>
+                        <p>Get comprehensive definitions with examples and usage</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <h3>Free Access</h3>
+                        <p>Completely free to use, no registration required</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">About Web Dictionary</h2>
+                <div class="about-content">
+                    <p>Web Dictionary is your go-to online resource for word definitions, meanings, and pronunciations. 
+                    We provide accurate and comprehensive information to help you expand your vocabulary and 
+                    improve your language skills.</p>
+                    <p>Our dictionary is powered by a robust API that gives you access to millions of words 
+                    and their definitions, complete with phonetic pronunciations, parts of speech, and usage examples.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Web Dictionary. All rights reserved.</p>
+            <p class="footer-note">Powered by Free Dictionary API</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
