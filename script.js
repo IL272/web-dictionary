@@ -1,6 +1,7 @@
 // DOM Elements
 const searchInput = document.getElementById('searchInput');
 const searchBtn = document.getElementById('searchBtn');
+const clearBtn = document.getElementById('clearBtn');
 const resultContainer = document.getElementById('result');
 
 // API URL
@@ -8,10 +9,27 @@ const API_URL = 'https://api.dictionaryapi.dev/api/v2/entries/en/';
 
 // Event Listeners
 searchBtn.addEventListener('click', searchWord);
+clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    searchInput.focus();
+    resultContainer.classList.remove('show');
+});
+
 searchInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') {
         searchWord();
     }
+});
+
+searchInput.addEventListener('input', () => {
+    if (searchInput.value.trim() === '') {
+        resultContainer.classList.remove('show');
+    }
+});
+
+// Focus on input on load
+window.addEventListener('load', () => {
+    searchInput.focus();
 });
 
 // Search function
@@ -112,7 +130,7 @@ function showLoading() {
     resultContainer.classList.add('show');
     resultContainer.innerHTML = `
         <div class="loading">
-            <p>🔍 Searching for the word...</p>
+            <p>🔍 Поиск слова</p>
         </div>
     `;
 }
@@ -123,42 +141,23 @@ function showError(message) {
     resultContainer.innerHTML = `
         <div class="error-message">
             <p>❌ ${message}</p>
+            <p style="font-size: 12px; margin-top: 8px; color: var(--text-secondary);">Попробуйте другое слово на английском</p>
         </div>
     `;
 }
 
-// Smooth scrolling for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
+// Action buttons handlers
+const actionBtns = document.querySelectorAll('.action-btn');
+actionBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        const btnText = btn.querySelector('span').textContent;
+        alert(`Функция "${btnText}" будет доступна в следующих версиях!`);
     });
 });
 
-// Add animation on scroll
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
+const settingsBtn = document.querySelector('.settings-btn');
+if (settingsBtn) {
+    settingsBtn.addEventListener('click', () => {
+        alert('Настройки будут доступны в следующих версиях!');
     });
-}, observerOptions);
-
-document.querySelectorAll('.feature-card').forEach(card => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(20px)';
-    card.style.transition = 'all 0.6s ease';
-    observer.observe(card);
-});
+}

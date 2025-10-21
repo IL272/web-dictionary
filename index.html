@@ -1,93 +1,80 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Dictionary - Your Online Word Reference</title>
+    <title>Словарь | Browser Extension Style</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="container">
+    <div class="extension-container">
+        <header class="extension-header">
+            <div class="header-content">
                 <div class="logo">
-                    <h1>📚 Web Dictionary</h1>
+                    <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M9 6h7M9 10h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <h1>Словарь</h1>
                 </div>
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#about">About</a></li>
-                </ul>
+                <button class="settings-btn" title="Настройки">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 1v6m0 6v6M23 12h-6m-6 0H1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
             </div>
-        </nav>
-    </header>
+        </header>
 
-    <main>
-        <section id="home" class="hero">
-            <div class="container">
-                <div class="hero-content">
-                    <h2 class="hero-title">Discover the Meaning of Words</h2>
-                    <p class="hero-subtitle">Your comprehensive online dictionary with definitions, pronunciations, and examples</p>
-                    <div class="search-box">
-                        <input type="text" id="searchInput" placeholder="Enter a word to search..." autocomplete="off">
-                        <button id="searchBtn" class="btn-primary">Search</button>
-                    </div>
-                    <div id="result" class="result-container"></div>
+        <main class="extension-main">
+            <div class="search-section">
+                <div class="search-box">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                        <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Введите слово для поиска..." autocomplete="off">
+                    <button id="clearBtn" class="clear-btn" title="Очистить">×</button>
                 </div>
+                <button id="searchBtn" class="btn-primary">
+                    <span>Найти</span>
+                    <kbd class="kbd">Enter</kbd>
+                </button>
             </div>
-        </section>
 
-        <section id="features" class="features">
-            <div class="container">
-                <h2 class="section-title">Features</h2>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">🔍</div>
-                        <h3>Fast Search</h3>
-                        <p>Quickly find definitions for any word with our powerful search engine</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🔊</div>
-                        <h3>Pronunciation</h3>
-                        <p>Listen to correct pronunciations and learn phonetic spellings</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">📖</div>
-                        <h3>Multiple Definitions</h3>
-                        <p>Get comprehensive definitions with examples and usage</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🌐</div>
-                        <h3>Free Access</h3>
-                        <p>Completely free to use, no registration required</p>
-                    </div>
-                </div>
+            <div id="result" class="result-container"></div>
+            
+            <div class="quick-actions">
+                <button class="action-btn" title="История">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>История</span>
+                </button>
+                <button class="action-btn" title="Избранное">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Избранное</span>
+                </button>
             </div>
-        </section>
+        </main>
 
-        <section id="about" class="about">
-            <div class="container">
-                <h2 class="section-title">About Web Dictionary</h2>
-                <div class="about-content">
-                    <p>Web Dictionary is your go-to online resource for word definitions, meanings, and pronunciations. 
-                    We provide accurate and comprehensive information to help you expand your vocabulary and 
-                    improve your language skills.</p>
-                    <p>Our dictionary is powered by a robust API that gives you access to millions of words 
-                    and their definitions, complete with phonetic pronunciations, parts of speech, and usage examples.</p>
-                </div>
+        <footer class="extension-footer">
+            <div class="footer-links">
+                <a href="#" class="footer-link">О расширении</a>
+                <span class="divider">•</span>
+                <a href="#" class="footer-link">API</a>
+                <span class="divider">•</span>
+                <a href="https://github.com/IL272/web-dictionary" target="_blank" class="footer-link">GitHub</a>
             </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Web Dictionary. All rights reserved.</p>
-            <p class="footer-note">Powered by Free Dictionary API</p>
-        </div>
-    </footer>
+        </footer>
+    </div>
 
     <script src="script.js"></script>
 </body>
